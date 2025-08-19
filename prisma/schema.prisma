@@ -1,0 +1,27 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Event {
+  id          Int        @id @default(autoincrement())
+  name        String
+  description String
+  date        DateTime
+  capacity    Int
+  attendees   Attendee[]
+}
+
+model Attendee {
+  id      Int    @id @default(autoincrement())
+  name    String
+  email   String
+  event   Event  @relation(fields: [eventId], references: [id])
+  eventId Int
+
+  @@unique([email, eventId]) // prevent duplicate registration
+}
